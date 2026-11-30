@@ -1,0 +1,36 @@
+# --- Secrets -----------------------------------------------------------------
+# Storage connection string (with account key) and the AI key. Never commit.
+.env
+.env.*
+!.env.example
+
+# --- Python / uv ---------------------------------------------------------------
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+# Keep pyproject.toml and uv.lock committed: uv.lock pins exact versions.
+
+# --- Pipeline run files --------------------------------------------------------
+# Job details written by submit_batch.py (job id, status URL, SDK token).
+batch_job.json
+
+# Generated test documents (re-create with: uv run samples/generate_samples.py)
+sample_docs/
+
+# Results downloaded from storage while checking runs. These can contain
+# unredacted PII/PCI (*.ocr.json) or document content, so keep them out of git.
+*.ocr.json
+sample.ocr.json
+spec.json
+employee.json
+result.json
+downloads/
+
+# --- Editors and OS ------------------------------------------------------------
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
